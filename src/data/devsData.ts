@@ -1,14 +1,4 @@
-interface Desarrollador {
-    id:number,
-    nombre:string,
-    rol:string,
-    nivel:string,
-    stack:string[],
-    disponible:boolean,
-    email:string
-}
-//definicion del contrato 
-
+import { Desarrollador } from "../models";
 
 const dev1: Desarrollador = {
   id: 1,
@@ -48,7 +38,7 @@ const dev4: Desarrollador = {
   stack: ["Cypress", "Jest", "Postman", "TypeScript"],
   disponible: true,
   email: "a.pena@devteam.co"
-};  
+};
 //definicion de cada objeto
 
 export const equipo: Desarrollador[] = [dev1, dev2, dev3, dev4]; //equipo de desarrollo
