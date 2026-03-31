@@ -21,8 +21,8 @@ export interface Bug {
     id: number,
     titulo: string,
     descripcion: string,
-    prioridad: string,
-    estado: string,
+    prioridad: Prioridad,
+    estado: EstadoBug,
     idAsignado: number,
     fechaReporte: number[],
     reproducible: boolean,
@@ -50,4 +50,14 @@ export interface Project {
     stack: string[],
     bugs: Bug[],
     pullRequests: PullRequest[]
+}
+
+export interface ResumenDev {
+    nombre: string,
+    rol: string,
+    nivel: string,
+    bugsAsignados: number,
+    bugsResueltos: number,
+    prsAbiertos: number,
+    disponible: boolean
 }

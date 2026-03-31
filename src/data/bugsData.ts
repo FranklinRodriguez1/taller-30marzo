@@ -1,4 +1,4 @@
-import { Bug } from "../models";
+import { Bug } from "../models/models.js";
 
 export const bug1: Bug = {
   id: 101,

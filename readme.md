@@ -1,71 +1,85 @@
-npm run dev
+# BugTracker App (Proyecto de Práctica)
 
-Contexto
+## 🧩 Contexto
+Proyecto de seguimiento de bugs y pull requests para un equipo de desarrollo. No incluye UI, solo lógica de negocio y simulación de datos.
 
-Trabajan como desarrolladores en una startup que construye una plataforma de seguimiento de bugs y pull requests para equipos de software. El líder técnico les dejó las interfaces definidas y los datos de prueba listos. Su trabajo es implementar todas las funciones que el sistema necesita para operar.
+### Objetivo
+- Implementar validaciones y reglas de negocio.
+- Usar TypeScript con tipado estricto.
+- Mantener separación `models`, `data`, `services`, `index`.
 
-No hay UI. Solo lógica, tipos y consola.
+---
 
-type Rol = "frontend" | "backend" | "fullstack" | "QA" | "DevOps";
-type Nivel = "junior" | "mid" | "senior" | "lead";
-type EstadoBug = "abierto" | "en revisión" | "resuelto" | "cerrado";
-type Prioridad = "baja" | "media" | "alta" | "crítica";
-type EstadoPR = "borrador" | "abierto" | "aprobado" | "mergeado" | "rechazado";
+## 📁 Estructura de carpetas
 
-interface Desarrollador {
-  readonly id: number;
-  nombre: string;
-  rol: Rol;
-  nivel: Nivel;
-  stack: string[];
-  disponible: boolean;
-  email: string;
-}
+- `src/models.ts`: tipos e interfaces (Bug, Project, PullRequest, Dev).
+- `src/data/`: datos mock (bugsData, devsData, projectsData, pullRequestsData).
+- `src/services/`: lógica de negocio (validaciones, resúmenes).
+- `src/index.ts`: orquestador principal.
+- `dist/`: salida compilada (`tsc`).
 
-interface Bug {
-  readonly id: number;
-  titulo: string;
-  descripcion: string;
-  prioridad: Prioridad;
-  estado: EstadoBug;
-  idAsignado: number;
-  fechaReporte: [number, number, number];
-  reproducible: boolean;
-  ambiente: "desarrollo" | "staging" | "producción";
-}
+---
 
-interface PullRequest {
-  readonly id: number;
-  titulo: string;
-  rama: string;
-  estado: EstadoPR;
-  idAutor: number;
-  lineasAgregadas: number;
-  lineasEliminadas: number;
-  archivosModificados: number;
-  revisores: number[];
-}
+## ⚙️ Configuración del proyecto
 
-interface Proyecto {
-  readonly id: number;
-  nombre: string;
-  repositorio: string;
-  stack: string[];
-  bugs: Bug[];
-  pullRequests: PullRequest[];
-}
+- `tsconfig.json`:
+  - `target: ESNext`
+  - `module: Node16`
+  - `moduleResolution: Node16`
+  - `rootDir: ./src`
+  - `outDir: ./dist`
+  - `strict`, `noImplicitAny`, `strictNullChecks`, etc.
 
-interface ResumenDev {
-  nombre: string;
-  rol: Rol;
-  nivel: Nivel;
-  bugsAsignados: number;
-  bugsResueltos: number;
-  prsAbiertos: number;
-  disponible: boolean;
-}
+- `package.json` scripts:
+  - `build`: `tsc`
+  - `start`: `node dist/index.js`
+  - `test`: placeholder
 
-Datos de prueba — ya definidos, no los modifiquen
+---
+
+## ✅ Lógica implementada
+
+- `src/services/bugService.ts`
+  - `validarBug(bug): string[]`
+  - `validarTodosLosBugs(bugs): { bug, errores }[]`
+  - `resumenBugs(bugs): { total, porEstado }`
+
+- `src/services/projectService.ts`
+  - `validarProyecto(project): string[]`
+  - `resumenProyecto(project): { totalBugs, porEstado }`
+
+- `src/index.ts`
+  - Ejecuta `validarProyecto` y muestra resultados.
+  - Imprime fecha con `dateService`.
+
+---
+
+## 🛠️ Mejoras sugeridas
+
+1. Añadir tests con `Jest` o `Vitest`:
+   - `validarBug`, `validarProyecto`, `resumenBugs`.
+2. Añadir ESLint + Prettier:
+   - `npm run lint`, `npm run format`.
+3. Añadir más servicios:
+   - `crearBug`, `actualizarEstadoBug`, `filtrarPorPrioridad`, `agregarPullRequest`.
+4. Documentar API/CLI si se expande el proyecto.
+
+---
+
+## ▶️ Cómo ejecutar
+
+```bash
+npm install
+npm run build
+npm run start
+```
+
+---
+
+## 📌 Notas
+- No commitear `dist/` (usar `.gitignore`).
+- Con `Node16` se usan imports con extensiones `.js` en los archivos TS.
+- `src/data/*` contiene datos de ejemplo para pruebas.
 
 const dev1: Desarrollador = {
   id: 1,

@@ -1,4 +1,4 @@
-import { PullRequest } from "../models";
+import { PullRequest } from "../models/models.js";
 
 export const pr1: PullRequest = {
   id: 201,

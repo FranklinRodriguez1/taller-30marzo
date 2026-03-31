@@ -1,4 +1,4 @@
-import { Desarrollador } from "../models";
+import { Desarrollador } from "../models/models.js";
 
 const dev1: Desarrollador = {
   id: 1,
